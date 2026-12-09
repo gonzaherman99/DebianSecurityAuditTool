@@ -4,16 +4,18 @@ DIRECTORY="/tmp/SecurityAudit/$(date +%a-%b-%d-%Y/%H:%M:%S%p)"
 
 check_for_errors() {
     
-    "$@"
-    returnC=$?
+     local output
+    output=$("$@" 2>&1) 
+    status=$?
 
-    if [[ $returnC -eq 0 ]]; then
-        echo "Successfully ran [ $* ]"  >&2
-    else
-        echo "Error: Command [ $* ] returned $returnC" >&2
+
+    if [[ "$status" -ne 0 ]]; then
+        echo "SUccess"
+    else 
+       printf '%s\n' "$output"
     fi
 
-    return $returnC
+    return "$status"
 }
 
 world_writable_files() {
